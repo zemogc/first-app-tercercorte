@@ -268,6 +268,8 @@ Respuestas de error: `401` sin token, `404` si no existe, `422` con errores de v
 php artisan test
 ```
 
+> Las pruebas renderizan las vistas, que cargan el manifiesto de Vite: ejecuta antes `npm run build` (sin él fallan 17 de las 62).
+
 La suite cubre el CRUD web, la API, las herramientas del asistente (contra datos reales sembrados) y el bucle de *tool use* con la API de Claude simulada.
 
 ## Seguridad
