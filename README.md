@@ -9,6 +9,7 @@
 Administra países, departamentos, municipios y comunas, consulta los datos en JSON
 y hazle preguntas en lenguaje natural a un asistente que lee la base de datos.
 
+[![CI](https://github.com/zemogc/first-app-tercercorte/actions/workflows/ci.yml/badge.svg)](https://github.com/zemogc/first-app-tercercorte/actions/workflows/ci.yml)
 ![Laravel](https://img.shields.io/badge/Laravel-12-FF2D20?logo=laravel&logoColor=white)
 ![PHP](https://img.shields.io/badge/PHP-8.2%2B-777BB4?logo=php&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?logo=tailwindcss&logoColor=white)
