@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# Un push nuevo al mismo PR cancela la corrida anterior.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    name: Auditoría de dependencias y pruebas
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+      - name: Dependencias de npm y auditoría
+        run: |
+          npm ci --no-fund
+          npm audit
+      - name: Build de assets (Vite)
+        # Las vistas cargan el manifiesto de Vite: sin este paso fallan 17 de las 62 pruebas.
+        run: npm run build
+
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: "8.4"
+          extensions: mbstring, pdo_sqlite, sqlite3
+          coverage: none
+          tools: composer:v2
+      - name: Dependencias de Composer y auditoría
+        run: |
+          composer install --no-interaction --prefer-dist --no-progress
+          composer audit
+      - name: Pruebas
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+          php artisan test
