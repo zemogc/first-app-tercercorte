@@ -242,7 +242,9 @@ La documentación interactiva está en `/documentacion-api`.
 | `GET` | `/api/paises` · `/api/departamentos` · `/api/municipios` · `/api/comunas` | Público |
 | `GET` | `/api/{recurso}/{codigo}` | Público |
 | `GET` | `/api/estadisticas` | Público |
-| `POST` | `/api/tokens` | Público, devuelve un token Bearer |
+| `POST` | `/api/tokens` | Público, devuelve un token Bearer (`email`, `password` y, opcional, `dispositivo` para nombrarlo) |
+| `GET` | `/api/user` | Requiere token: datos del usuario dueño del token |
+| `DELETE` | `/api/tokens/actual` | Requiere token: revoca el token con el que se hace la petición |
 | `POST` · `PUT` · `DELETE` | `/api/{recurso}` · `/api/{recurso}/{codigo}` | Requiere token |
 
 **Filtros:** `q` (texto), `pais` (código ISO), `departamento`, `municipio`, `orden=poblacion`, `per_page` (máximo 100).
@@ -259,9 +261,13 @@ TOKEN=$(curl -s -X POST http://localhost:8000/api/tokens \
 curl -X POST http://localhost:8000/api/municipios \
   -H "Authorization: Bearer $TOKEN" -H "Accept: application/json" \
   -d muni_nomb=Candelaria -d depa_codi=31 -d muni_pobl=90000
+
+# Revocar el token al terminar
+curl -X DELETE http://localhost:8000/api/tokens/actual \
+  -H "Authorization: Bearer $TOKEN" -H "Accept: application/json"
 ```
 
-Respuestas de error: `401` sin token, `404` si no existe, `422` con errores de validación y `409` al eliminar un registro que tiene dependencias. Límite: 60 peticiones por minuto.
+Respuestas de error: `401` sin token, `404` si no existe, `422` con errores de validación y `409` al eliminar un registro que tiene dependencias. Límite: 60 peticiones por minuto por usuario (o por IP sin token); `POST /api/tokens` admite además solo 6 intentos por minuto.
 
 ## Pruebas
 
