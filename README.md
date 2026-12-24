@@ -16,7 +16,6 @@ y hazle preguntas en lenguaje natural a un asistente que lee la base de datos.
 ![Alpine.js](https://img.shields.io/badge/Alpine.js-3-8BC0D0?logo=alpinedotjs&logoColor=white)
 ![Claude](https://img.shields.io/badge/IA-Claude-D97757)
 ![Pruebas](https://img.shields.io/badge/pruebas-62%20pasando-10B981)
-![Vulnerabilidades](https://img.shields.io/badge/vulnerabilidades-0-10B981)
 ![Licencia](https://img.shields.io/badge/licencia-MIT-blue)
 
 <img src="docs/screenshots/landing-light.png" alt="Página de inicio de GeoAtlas" width="100%">
@@ -281,7 +280,9 @@ La suite cubre el CRUD web, la API, las herramientas del asistente (contra datos
 
 ## Seguridad
 
-- Dependencias auditadas con `composer audit` y `npm audit`: **0 vulnerabilidades conocidas**.
+- Dependencias auditadas con `composer audit` y `npm audit` en cada push y PR: la CI falla si hay avisos, así que su insignia muestra el estado actual.
+  Al 24 de diciembre de 2026 `composer audit` reporta avisos en `nesbot/carbon` (≤ 3.15.1), `guzzlehttp/guzzle` y `laravel/framework`
+  del `composer.lock`; se corrigen actualizando esas dependencias (`composer update nesbot/carbon guzzlehttp/guzzle laravel/framework`) y volviendo a correr las pruebas.
 - Consultas con Eloquent y parámetros enlazados (sin SQL concatenado con datos del usuario).
 - Protección CSRF en formularios, contraseñas con bcrypt y tokens de API con Sanctum.
 - Límites de peticiones: 60/min en la API, 10/min en el asistente y 6/min al pedir tokens.
