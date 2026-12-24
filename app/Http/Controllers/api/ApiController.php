@@ -19,6 +19,17 @@ abstract class ApiController extends Controller
     }
 
     /**
+     * Valor de un parámetro de la URL si es texto; un arreglo (?pais[]=col) se ignora
+     * en vez de llegar a strtoupper() y dar un error 500.
+     */
+    protected static function textoDeConsulta(Request $request, string $clave): ?string
+    {
+        $valor = $request->query($clave);
+
+        return is_string($valor) ? $valor : null;
+    }
+
+    /**
      * Elimina el modelo o responde 409 si otros registros dependen de él.
      */
     protected function eliminar(Model $modelo): JsonResponse

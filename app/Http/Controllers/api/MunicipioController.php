@@ -17,7 +17,7 @@ class MunicipioController extends ApiController
             ->withCount('comunas')
             ->buscar($request->query('q'))
             ->when($request->query('departamento'), fn ($q, $depa) => $q->where('depa_codi', $depa))
-            ->when($request->query('pais'), fn ($q, $pais) => $q->whereHas(
+            ->when(self::textoDeConsulta($request, 'pais'), fn ($q, $pais) => $q->whereHas(
                 'departamento', fn ($d) => $d->where('pais_codi', strtoupper($pais))
             ))
             ->when(

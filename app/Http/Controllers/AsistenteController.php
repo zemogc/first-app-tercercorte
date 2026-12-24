@@ -14,7 +14,8 @@ class AsistenteController extends Controller
     {
         return view('asistente', [
             'configurado' => $asistente->configurado(),
-            'preguntaInicial' => (string) $request->query('q', ''),
+            // ?q[]=x llega como arreglo: convertirlo a texto daba un error 500.
+            'preguntaInicial' => is_string($request->query('q')) ? $request->query('q') : '',
         ]);
     }
 

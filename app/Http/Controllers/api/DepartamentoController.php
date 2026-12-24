@@ -17,7 +17,7 @@ class DepartamentoController extends ApiController
             ->withCount('municipios')
             ->withSum('municipios', 'muni_pobl')
             ->buscar($request->query('q'))
-            ->when($request->query('pais'), fn ($q, $pais) => $q->where('pais_codi', strtoupper($pais)))
+            ->when(self::textoDeConsulta($request, 'pais'), fn ($q, $pais) => $q->where('pais_codi', strtoupper($pais)))
             ->orderBy('depa_nomb')
             ->paginate($this->porPagina($request))
             ->withQueryString();

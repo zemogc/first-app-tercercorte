@@ -26,6 +26,21 @@ class ParametrosEnArregloTest extends TestCase
         $this->getJson('/api/paises?q[]=colombia')->assertJsonPath('meta.total', 8);
     }
 
+    public function test_la_api_ignora_el_pais_en_arreglo(): void
+    {
+        $this->seed(GeografiaSeeder::class);
+
+        $this->getJson('/api/departamentos?pais[]=col')->assertOk();
+        $this->getJson('/api/municipios?pais[]=col')->assertOk();
+    }
+
+    public function test_el_asistente_ignora_la_pregunta_en_arreglo(): void
+    {
+        $this->actingAs(User::factory()->create());
+
+        $this->get('/asistente?q[]=hola')->assertOk();
+    }
+
     public function test_los_listados_web_ignoran_la_busqueda_en_arreglo(): void
     {
         $this->seed(GeografiaSeeder::class);
