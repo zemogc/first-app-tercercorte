@@ -282,7 +282,9 @@ La suite cubre el CRUD web, la API, las herramientas del asistente (contra datos
 
 - Dependencias auditadas con `composer audit` y `npm audit` en cada push y PR: la CI falla si hay avisos, así que su insignia muestra el estado actual.
   Al 24 de diciembre de 2026 `composer audit` reporta avisos en `nesbot/carbon` (≤ 3.15.1), `guzzlehttp/guzzle` y `laravel/framework`
-  del `composer.lock`; se corrigen actualizando esas dependencias (`composer update nesbot/carbon guzzlehttp/guzzle laravel/framework`) y volviendo a correr las pruebas.
+  del `composer.lock`, y `npm audit` en `vite` (7.0.0–7.3.7, crítico: servidor de desarrollo expuesto), `axios` (≤ 1.21.1) y
+  `postcss-selector-parser` (≤ 6.1.5) del `package-lock.json`. Se corrigen actualizando esas dependencias
+  (`composer update nesbot/carbon guzzlehttp/guzzle laravel/framework` y `npm audit fix`) y volviendo a correr las pruebas.
 - Consultas con Eloquent y parámetros enlazados (sin SQL concatenado con datos del usuario).
 - Protección CSRF en formularios, contraseñas con bcrypt y tokens de API con Sanctum.
 - Límites de peticiones: 60/min en la API, 10/min en el asistente y 6/min al pedir tokens.
