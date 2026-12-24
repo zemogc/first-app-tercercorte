@@ -45,8 +45,11 @@ class Pais extends Model
         return $this->hasManyThrough(Municipio::class, Departamento::class, 'pais_codi', 'depa_codi', 'pais_codi', 'depa_codi');
     }
 
-    public function scopeBuscar(Builder $query, ?string $termino): Builder
+    public function scopeBuscar(Builder $query, mixed $termino): Builder
     {
+        // ?q[]=x llega como arreglo: con el tipo ?string daba un TypeError (500); se ignora.
+        $termino = is_string($termino) ? $termino : null;
+
         return $query->when($termino, fn ($q) => $q
             ->where('pais_nomb', 'like', "%{$termino}%")
             ->orWhere('pais_codi', 'like', "%{$termino}%"));

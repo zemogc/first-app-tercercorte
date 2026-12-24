@@ -28,8 +28,11 @@ class Departamento extends Model
         return $this->hasMany(Municipio::class, 'depa_codi', 'depa_codi');
     }
 
-    public function scopeBuscar(Builder $query, ?string $termino): Builder
+    public function scopeBuscar(Builder $query, mixed $termino): Builder
     {
+        // ?q[]=x llega como arreglo: con el tipo ?string daba un TypeError (500); se ignora.
+        $termino = is_string($termino) ? $termino : null;
+
         return $query->when($termino, fn ($q) => $q
             ->where('depa_nomb', 'like', "%{$termino}%")
             ->orWhereHas('pais', fn ($p) => $p->where('pais_nomb', 'like', "%{$termino}%")));

@@ -22,8 +22,11 @@ class Comuna extends Model
         return $this->belongsTo(Municipio::class, 'muni_codi', 'muni_codi');
     }
 
-    public function scopeBuscar(Builder $query, ?string $termino): Builder
+    public function scopeBuscar(Builder $query, mixed $termino): Builder
     {
+        // ?q[]=x llega como arreglo: con el tipo ?string daba un TypeError (500); se ignora.
+        $termino = is_string($termino) ? $termino : null;
+
         return $query->when($termino, fn ($q) => $q
             ->where('comu_nomb', 'like', "%{$termino}%")
             ->orWhereHas('municipio', fn ($m) => $m->where('muni_nomb', 'like', "%{$termino}%")));
