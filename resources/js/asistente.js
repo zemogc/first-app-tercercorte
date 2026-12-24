@@ -42,6 +42,26 @@ export function formatear(texto) {
     return lista ? `${html}</${lista}>` : html;
 }
 
+// Límites de AsistenteController::preguntar: hasta 20 mensajes de hasta 2000 caracteres cada uno.
+// Antes se enviaba la conversación entera: tras una respuesta de más de 2000 caracteres, o pasadas
+// 10 preguntas, cada pregunta nueva recibía un 422 y el chat quedaba bloqueado.
+const MAX_MENSAJES = 19;
+const MAX_CARACTERES = 2000;
+
+/**
+ * Lo que se envía al servidor: los mensajes más recientes, empezando por una
+ * pregunta del usuario, con cada texto recortado sin partir caracteres.
+ */
+export function historialParaEnviar(mensajes) {
+    const recientes = mensajes.slice(-MAX_MENSAJES);
+    while (recientes.length > 1 && recientes[0].rol !== 'user') recientes.shift();
+
+    return recientes.map(({ rol, texto }) => ({
+        rol,
+        texto: Array.from(String(texto ?? '').trim() || '…').slice(0, MAX_CARACTERES).join(''),
+    }));
+}
+
 export default (preguntaInicial = '') => ({
     mensajes: [],
     entrada: preguntaInicial,
@@ -70,7 +90,7 @@ export default (preguntaInicial = '') => ({
 
         try {
             const { data } = await window.axios.post(this.$root.dataset.url, {
-                mensajes: this.mensajes.map(({ rol, texto }) => ({ rol, texto })),
+                mensajes: historialParaEnviar(this.mensajes),
             });
             this.mensajes.push({ rol: 'assistant', texto: data.respuesta, herramientas: data.herramientas ?? [] });
         } catch (e) {
