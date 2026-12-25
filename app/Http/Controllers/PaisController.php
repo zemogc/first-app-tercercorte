@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Http\Controllers\Concerns\EliminaConSeguridad;
 use App\Http\Requests\Geografia\PaisRequest;
-use App\Models\Municipio;
 use App\Models\Pais;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -28,7 +27,8 @@ class PaisController extends Controller
 
     public function create(): View
     {
-        return view('pais.new', ['municipios' => Municipio::orderBy('muni_nomb')->get()]);
+        // Un país nuevo no tiene municipios: la capital se elige al editarlo
+        return view('pais.new', ['municipios' => collect()]);
     }
 
     public function store(PaisRequest $request): RedirectResponse
@@ -52,7 +52,7 @@ class PaisController extends Controller
     {
         return view('pais.edit', [
             'pais' => $pais,
-            'municipios' => Municipio::orderBy('muni_nomb')->get(),
+            'municipios' => $pais->municipios()->orderBy('muni_nomb')->get(),
         ]);
     }
 

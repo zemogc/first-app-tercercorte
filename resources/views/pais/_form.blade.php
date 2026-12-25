@@ -10,7 +10,7 @@
            value="{{ old('pais_nomb', $pais?->pais_nomb) }}" placeholder="Colombia">
 </x-geo.field>
 
-<x-geo.field name="pais_capi" label="Capital" hint="Opcional. Debe ser un municipio ya registrado.">
+<x-geo.field name="pais_capi" label="Capital" hint="{{ $pais ? 'Opcional. Un municipio de este país.' : 'Se elige al editar el país, cuando ya tenga municipios.' }}">
     <select id="pais_capi" name="pais_capi" class="geo-input">
         <option value="">Sin capital asignada</option>
         @foreach ($municipios as $municipio)
