@@ -14,7 +14,8 @@ class PaisRequest extends FormRequest
 
     protected function prepareForValidation(): void
     {
-        if ($this->filled('pais_codi')) {
+        // Solo texto: con pais_codi[]=x, trim() recibía un arreglo y la petición daba 500
+        if (is_string($this->input('pais_codi')) && $this->filled('pais_codi')) {
             $this->merge(['pais_codi' => strtoupper(trim($this->input('pais_codi')))]);
         }
     }
@@ -30,7 +31,8 @@ class PaisRequest extends FormRequest
         return [
             'pais_codi' => $codigo
                 ? ['prohibited']
-                : ['required', 'alpha', 'size:3', Rule::unique('tb_pais', 'pais_codi')],
+                // ascii: "ñol" pasaba con 'alpha' y strtoupper() no cambia la ñ: se guardaba "ñOL"
+                : ['required', 'string', 'alpha:ascii', 'size:3', Rule::unique('tb_pais', 'pais_codi')],
             'pais_nomb' => ['required', 'string', 'max:80', Rule::unique('tb_pais', 'pais_nomb')->ignore($codigo, 'pais_codi')],
             'pais_capi' => ['nullable', 'integer', Rule::exists('tb_municipio', 'muni_codi')],
         ];
