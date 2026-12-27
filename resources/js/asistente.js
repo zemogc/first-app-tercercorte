@@ -26,7 +26,10 @@ export function formatear(texto) {
             const tipo = item[1] ? 'ol' : 'ul';
             if (lista !== tipo) {
                 if (lista) html += `</${lista}>`;
-                html += `<${tipo}>`;
+                // Una lista numerada cortada por un párrafo o una línea en blanco (p. ej. un ranking con
+                // una línea de detalle bajo cada puesto) se reabre en su número, no otra vez en 1.
+                const inicio = tipo === 'ol' ? Number(item[1]) : 1;
+                html += inicio !== 1 ? `<ol start="${inicio}">` : `<${tipo}>`;
                 lista = tipo;
             }
             html += `<li>${item[2]}</li>`;
